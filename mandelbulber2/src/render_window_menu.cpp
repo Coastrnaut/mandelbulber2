@@ -742,19 +742,17 @@ void RenderWindow::slotMenuSaveImagePNG16()
 			ImageFileSave::IMAGE_CONTENT_COLOR, ImageFileSave::IMAGE_CHANNEL_QUALITY_16, "");
 		ImageFileSave::ImageConfig imageConfig;
 		imageConfig.insert(ImageFileSave::IMAGE_CONTENT_COLOR, saveImageChannel);
+		if (gPar->Get<bool>("without_dof_channel_enabled"))
+		{
+			imageConfig.insert(ImageFileSave::IMAGE_CONTENT_WITHOUT_DOF,
+				ImageFileSave::structSaveImageChannel(ImageFileSave::IMAGE_CONTENT_WITHOUT_DOF,
+					ImageFileSave::IMAGE_CHANNEL_QUALITY_16,
+					gPar->Get<QString>("without_dof_channel_postfix")));
+		}
 		ImageFileSavePNG imageSaver(
 			ImageFileSave::ImageNameWithoutExtension(filename), gMainInterface->mainImage, imageConfig);
 		imageSaver.SetAppendAlphaCustom(false);
 		imageSaver.SaveImage();
-		SaveImageWithoutDof(gMainInterface->mainImage,
-			[&](const QString &postfix)
-			{
-				ImageFileSavePNG imageSaverWithoutDof(
-					ImageFileSave::ImageNameWithoutExtension(filename) + postfix, gMainInterface->mainImage,
-					imageConfig);
-				imageSaverWithoutDof.SetAppendAlphaCustom(false);
-				return imageSaverWithoutDof.SaveImage();
-			});
 		cProgressText::ProgressStatusText(tr("Saving %1 image").arg("16-bit PNG"),
 			tr("Saving image finished"), 1.0, cProgressText::progress_IMAGE);
 		gApplication->processEvents();
@@ -784,19 +782,17 @@ void RenderWindow::slotMenuSaveImagePNG16Alpha()
 			ImageFileSave::IMAGE_CONTENT_COLOR, ImageFileSave::IMAGE_CHANNEL_QUALITY_16, "");
 		ImageFileSave::ImageConfig imageConfig;
 		imageConfig.insert(ImageFileSave::IMAGE_CONTENT_COLOR, saveImageChannel);
+		if (gPar->Get<bool>("without_dof_channel_enabled"))
+		{
+			imageConfig.insert(ImageFileSave::IMAGE_CONTENT_WITHOUT_DOF,
+				ImageFileSave::structSaveImageChannel(ImageFileSave::IMAGE_CONTENT_WITHOUT_DOF,
+					ImageFileSave::IMAGE_CHANNEL_QUALITY_16,
+					gPar->Get<QString>("without_dof_channel_postfix")));
+		}
 		ImageFileSavePNG imageSaver(
 			ImageFileSave::ImageNameWithoutExtension(filename), gMainInterface->mainImage, imageConfig);
 		imageSaver.SetAppendAlphaCustom(true);
 		imageSaver.SaveImage();
-		SaveImageWithoutDof(gMainInterface->mainImage,
-			[&](const QString &postfix)
-			{
-				ImageFileSavePNG imageSaverWithoutDof(
-					ImageFileSave::ImageNameWithoutExtension(filename) + postfix, gMainInterface->mainImage,
-					imageConfig);
-				imageSaverWithoutDof.SetAppendAlphaCustom(true);
-				return imageSaverWithoutDof.SaveImage();
-			});
 		cProgressText::ProgressStatusText(tr("Saving %1 image").arg("16-bit PNG + alpha channel"),
 			tr("Saving image finished"), 1.0, cProgressText::progress_IMAGE);
 		gApplication->processEvents();

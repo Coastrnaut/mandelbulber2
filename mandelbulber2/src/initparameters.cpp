@@ -326,7 +326,6 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("DOF_HDR", false, morphLinear, paramStandard);
 	par->addParam("DOF_number_of_passes", 1, 1, 10, morphLinear, paramStandard);
 	par->addParam("DOF_blur_opacity", 4.0, 0.01, 10.0, morphLinear, paramStandard);
-	par->addParam("DOF_save_without_dof", false, morphNone, paramStandard);
 	par->addParam("DOF_monte_carlo", false, morphLinear, paramStandard);
 	par->addParam("DOF_samples", 100, morphLinear, paramStandard);
 	par->addParam("DOF_min_samples", 10, morphLinear, paramStandard);
@@ -576,6 +575,7 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("shadow_channel_enabled", false, morphNone, paramApp);
 	par->addParam("gi_channel_enabled", false, morphNone, paramApp);
 	par->addParam("not_denoised_channel_enabled", false, morphNone, paramApp);
+	par->addParam("without_dof_channel_enabled", false, morphNone, paramApp);
 
 	par->addParam("color_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_8), morphNone, paramApp);
 	par->addParam("alpha_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_8), morphNone, paramApp);
@@ -596,6 +596,8 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 		"gi_channel_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_32), morphNone, paramApp);
 	par->addParam("not_denoised_channel_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_32),
 		morphNone, paramApp);
+	par->addParam("without_dof_channel_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_8),
+		morphNone, paramApp);
 
 	par->addParam("color_postfix", QString(""), morphNone, paramApp);
 	par->addParam("alpha_postfix", QString("_alpha"), morphNone, paramApp);
@@ -608,6 +610,7 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("shadow_channel_postfix", QString("_shadow"), morphNone, paramApp);
 	par->addParam("gi_channel_postfix", QString("_gi"), morphNone, paramApp);
 	par->addParam("not_denoised_channel_postfix", QString("_not_denoised"), morphNone, paramApp);
+	par->addParam("without_dof_channel_postfix", QString("_nodof"), morphNone, paramApp);
 
 	par->addParam("save_settings_with_image", true, morphNone, paramApp);
 	par->addParam("append_alpha_png", true, morphNone, paramApp);
